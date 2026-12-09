@@ -18,26 +18,22 @@
   },
   "license": "MIT",
   "sideEffects": false,
-  "type": "commonjs",
+  "type": "module",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.mjs",
       "default": "./dist/index.js"
     },
     "./helpers": {
       "source": "./src/helpers.ts",
-      "import": "./dist/helpers.mjs",
       "default": "./dist/helpers.js"
     },
     "./component": {
       "source": "./src/component.ts",
-      "import": "./dist/component.mjs",
       "default": "./dist/component.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "typesVersions": {
     "*": {
@@ -72,16 +68,16 @@
     "@sanity/icons": "^2.11.8",
     "@sanity/incompatible-plugin": "^1.0.4",
     "@sanity/ui": "^2.8.13",
-    "lucide-react": "^0.368.0",
-    "styled-components": "^6.1.13"
+    "lucide-react": "^0.368.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.5.0",
     "@commitlint/config-conventional": "^19.5.0",
-    "@sanity/pkg-utils": "^6.11.7",
-    "@sanity/plugin-kit": "^4.0.18",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@sanity/plugin-kit": "^12.0.0",
     "@sanity/semantic-release-preset": "^5.0.0",
-    "@types/react": "^18.3.12",
+    "@types/node": "^22.12.0",
+    "@types/react": "^19.3.3",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "@typescript-eslint/parser": "^7.18.0",
     "eslint": "^8.57.1",
@@ -93,19 +89,36 @@
     "lefthook": "^1.8.2",
     "prettier": "^3.3.3",
     "prettier-plugin-packagejson": "^2.5.3",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "sanity": "^3.62.3",
-    "typescript": "^5.6.3"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "react": "^18",
-    "sanity": "^3"
+    "react": "^19.2.2",
+    "sanity": "^6.28.0 || ^7.0.0",
+    "styled-components": "^6.1.15"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "lint-staged": {
     "*.js": "eslint --cache --fix"
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./helpers": "./dist/helpers.js",
+      "./component": "./dist/component.js",
+      "./package.json": "./package.json"
+    }
   }
 }
