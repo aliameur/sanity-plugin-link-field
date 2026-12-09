@@ -6,7 +6,7 @@ import {LinkInput} from './components/LinkInput'
 import {LinkPreview} from './components/LinkPreview'
 import {LinkTypeInput} from './components/LinkTypeInput'
 import {isCustomLink} from './helpers/typeGuards'
-import {LinkFieldPluginOptions, LinkValue} from './types'
+import {LinkFieldPluginOptions, LinkSchemaType, LinkValue} from './types'
 
 export const buildLinkType = ({
   linkableSchemaTypes = ['page'],
@@ -224,7 +224,7 @@ export const buildLinkType = ({
     ],
     components: {
       input: (props: ObjectInputProps) =>
-        LinkInput({customLinkTypes, ...props, value: props.value as LinkValue}),
+        LinkInput({customLinkTypes, ...(props as ObjectInputProps<LinkValue, LinkSchemaType>)}),
       preview: LinkPreview,
     },
     preview: {
